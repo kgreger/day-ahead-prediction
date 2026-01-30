@@ -11,6 +11,10 @@ Starting point is the `main.py` file, which can be run immediately. Two possible
 - model name (see below): can be either `greedy_with_target` (default) or `forward_backward_soc_bounding`, and
 - threshold values as floating point number (default: 0.2) to determine the price thresholds for charge & discharge.
 
+Examples:
+- `uv run main.py greedy_with_target .2`
+- `uv run main.py forward_backward_soc_bounding .3`
+
 `main.py` contains the starting point. This is where all parameters are initialized, as well as the forecast calculation (--> `day_ahead_forecast.py`) and the dispatch schedule modeling (--> `battery_dispatch.py`) triggered.
 
 `day_ahead_forecast.py` contains only one method (`forecast_day_ahead_prices`) that calculates the forecast for a certain `target_date` using all available CSV files in the `/data` folder. An optional parameter `chache` allows for referring to a previously persisted forecast result.
